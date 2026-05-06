@@ -1,24 +1,22 @@
-# E-Commerce Data Analysis Pipeline
+# Unified Multi-Domain Data Analysis Pipeline
 
 ## Project Overview
-This project demonstrates a complete, automated data analysis pipeline tailored for e-commerce data. It systematically ingests raw sales data, performs rigorous data cleaning, conducts exploratory data analysis (EDA), and outputs both visual and textual business insights.
+This project is a comprehensive, interactive Command-Line Application (CLI) designed to process, analyze, and visualize data across four distinct domains. Rather than relying on a static script, this application allows the user to dynamically select their desired analytical pipeline at runtime. 
 
-## Pipeline Architecture
-The system is built on a robust extraction and processing model:
-1. **Extraction (Load):** Safely reads CSV data, featuring strict `try-except` blocks to prevent crashes on missing files.
-2. **Transformation (Clean):** Standardizes column nomenclature, systematically handles `NaN` values, and purges corrupted financial rows without halting execution.
-3. **Visualization:** Utilizes `seaborn` and `matplotlib` to generate multi-dimensional charts. The pipeline dynamically assesses available columns (e.g., checking for temporal data) to determine the optimal chart logic.
-4. **Reporting:** Automatically compiles calculated KPIs (Total Revenue, AOV, Top Movers) into a structured markdown document.
+## Key Technical Features
+* **Interactive CLI Menu:** Users can choose between Student Performance, Weather Data, Expense Tracking, or E-commerce Sales.
+* **Auto-Mocking Engine:** If a required dataset (CSV) is missing from the `data/` directory, the system automatically utilizes `numpy` to generate statistically realistic synthetic data to ensure the pipeline never crashes.
+* **Dynamic Visualization:** The script evaluates the selected dataset's schema and automatically applies the correct chart types (e.g., Time-Series Line Charts for Weather, Categorical Bar Charts for E-commerce).
+* **Automated Markdown Reporting:** Generates distinct, UTF-8 encoded metric summaries based on the active dataset.
 
-## Repository Structure
-* `/data`: Directory containing the raw input data (`sales_data.csv`).
-* `/visualizations`: Output destination for generated charts (`.png` format).
-* `/report`: Output destination for the automated insights document.
-* `main.py`: The execution script driving the pipeline.
-* `requirements.txt`: Virtual environment dependencies.
+## Available Pipelines
+1. **Student Performance:** Analyzes the correlation between study hours and exam scores.
+2. **Weather Data:** Tracks temperature and rainfall trends over time.
+3. **Personal Expense Tracker:** Categorizes spending habits.
+4. **E-commerce Sales Analysis:** Identifies revenue drivers and product volume.
 
-## Execution Instructions
-1. Initialize a virtual environment (recommended).
-2. Install dependencies: `pip install -r requirements.txt`
-3. Execute the pipeline: `python main.py`
-4. Review the outputs generated in the `visualizations/` and `report/` folders.
+## How to Run
+1. Ensure you have Python 3.x installed.
+2. Install the necessary dependencies:
+   ```bash
+   pip install -r requirements.txt
